@@ -1,7 +1,7 @@
 # johnib/homebrew-tap (private)
 
 ```sh
-brew tap johnib/tap
+brew tap johnib/tap git@github.com:johnib/homebrew-tap.git
 brew install --cask johnib/tap/mathtype-revival
 ```
 

@@ -8,11 +8,10 @@ cask "mathtype-revival" do
   # needs a token. HOMEBREW_GITHUB_API_TOKEN if set, else the GitHub CLI login (gh).
   asset_id = "916295596"
   token = ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", nil).presence || GitHub::API.credentials
+  headers = ["Accept: application/octet-stream"]
+  headers << "Authorization: Bearer #{token}" if token.present?
   url "https://api.github.com/repos/johnib/mathtype-revival/releases/assets/#{asset_id}",
-      header: [
-        "Accept: application/octet-stream",
-        "Authorization: Bearer #{token}",
-      ]
+      header: headers
   name "MathType Revival"
   desc "Equation editor for Pages, opened with Cmd+E"
   homepage "https://github.com/johnib/mathtype-revival"
